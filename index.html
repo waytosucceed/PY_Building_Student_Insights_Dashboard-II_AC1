@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Building a Data-Driven Student Insights Dashboard (Part 2)</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        
+        <p>
+          In the last class, we built a Student Insights Dashboard that:
+
+        </p>
+        <ul>
+            <li>Accepts any student CSV file</li>
+<li>Shows complete data</li>
+<li>Displays decision summaries</li>
+<li>Shows students who need help</li>
+
+
+        </ul>
+       <p>
+        <b>But there's a limitation...</b>
+<br>The dashboard shows EVERYTHING at once. Users can't explore the data based on their specific needs.
+<br><b>Real-world scenarios:</b>
+<br><b>Scenario 1:</b> The principal asks, "Show me only students who FAILED."
+       </p> 
+       <ul>
+        <li>
+            Current dashboard: Shows all students (principal must scroll and search manually)
+        </li>
+       </ul>
+       <p>
+        <b>Scenario 2:</b> A teacher asks, "I only care about students who need help."
+       </p>
+       <ul>
+          <li>Current dashboard: Shows everyone (teacher must look through the entire list)</li>
+       </ul>
+       <p>
+         <b>Scenario 3:</b> A counselor asks, "Can I quickly find details about a specific student?"
+       </p>
+       <ul>
+         <li>Current dashboard: Must scroll through entire table to find one student</li>
+       </ul>
+       <p>
+        <b>The Solution: Make the Dashboard Interactive!</b>
+<br>Today, we'll add controls so users can:
+
+       </p>
+       <ul>
+         <li><b style="color: blueviolet;">Filter data</b> - Choose what type of students to see</li>
+<li><b style="color: blueviolet;">Explore insights</b> - View summaries for specific groups</li>
+<li><b style="color: blueviolet;">Search students</b> - Quickly find individual student details</li>
+       </ul>
+       <p>
+        <b>What we'll add today:</b>
+       </p>
+       <ol style="font-size: 1.4rem;">
+        <li><b style="color: blueviolet;">Sidebar</b> - A control panel on the left for filter options</li>
+<li><b style="color: blueviolet;">Filter dropdown</b> - Let users choose which students to view</li>
+<li><b style="color: blueviolet;">Dynamic updates</b> - Show only what users want to see</li>
+<li><b style="color: blueviolet;">Student search</b> - Find and view details for specific students</li>
+       </ol>
+       <p>
+        Let's enhance our dashboard!
+       </p>
+
+
+
+      
+  
+      <br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Building Student Insights Dashboard (Part 2)</u></h2>
+     <p>
+        <b style="color: rgb(84, 157, 133);">Step 1: Open Your Existing Project</b>
+     </p>
+   
+    <p>
+       Open the <b>Student_Insights_Dashboard</b> folder from the previous class. Your current <b>app.py</b> file should look like this: 
+       <br><img width="50%" src="./images/Image_1.png" alt="">
+    </p>
+
+    <br><p>
+       <b style="color: rgb(84, 157, 133);"> Step 2: Adding a Sidebar</b>
+<br>Now, we will add a sidebar.
+<br>A <b style="color: blueviolet;">sidebar</b> is a separate panel on the left side of the app where we place controls like buttons and filters. This keeps our dashboard organized!
+<br>We can add a sidebar using the <b style="color: blueviolet;">sidebar</b> object of Streamlit.
+<br><b style="color: blueviolet;">sidebar:</b> It creates a separate panel on the left side of the app where we can place controls like selectbox, radio buttons, sliders, and filters. 
+<br><b style="color: rgb(57, 196, 57);"><u><i>Syntax:</i></u></b>
+<br>st.sidebar.widget_name("content")
+<br><b>widget_name</b> means the type of control you want to add in the sidebar, like:
+    </p>
+    <ul>
+        <li>selectbox (dropdown)</li>
+<li>radio (radio buttons)</li>
+<li>slider (range selector)</li>
+<li>button (click button)</li>
+    </ul>
+
+    <p>
+        Now, we will add a heading inside the sidebar so users know what the controls section is for using <b style="color: blueviolet;">st.sidebar.title().</b> We’ll add this right after the line df = pd.read_csv(uploaded_file):
+
+<br><img width="45%" src="./images/Image_2.png" alt="">
+<br>Let’s run the code and check the output using:
+
+    </p>
+
+    <p style="text-align: center;">
+        <b style="color: blueviolet;text-align: center;">streamlit run app_name.py
+<br>or
+<br>python -m streamlit run app_name.py</b>
+<br><img width="80%" src="./images/Image_3.png" alt="">
+
+    </p>
+
+    <p>
+        <b>Output:</b>
+<br><img width="45%" src="./images/Image_4.gif" alt="">
+
+<br>A separate panel appears on the left with "🎛️ Filter Controls" heading!
+
+
+<br><br><b style="color: rgb(84, 157, 133);">Step 3: Adding a Filter Dropdown</b>
+<br>Now, let's create a dropdown menu in the sidebar where users can choose what type of students they want to see.
+<br><b>selectbox():</b> Creates a dropdown menu where users can select one option from a list.
+<br><b style="color: rgb(57, 196, 57);"><u><i>Syntax:</i></u></b>
+<br>selected_value = st.sidebar.selectbox("Label", ["Option1", "Option2", "Option3"])
+
+    </p>
+    <ul>
+        <li><b>Label:</b> Label text shown above the dropdown</li>
+<li><b>["Option1", "Option2", "Option3"]:</b> List of options to choose from</li>
+    </ul>
+    <p>
+        Let's add a filter dropdown in the sidebar using <b style="color: blueviolet;">st.sidebar.selectbox()</b> right after the sidebar title you just added.
+<br><img width="50%" src="./images/Image_5.png" alt="">
+<br><br><b>st.sidebar.selectbox("Select Filter:", ["All Students", "Only Pass", "Only Fail", "Only Need Help"])</b> creates a dropdown with 4 filter options, and <b>filter_option</b> stores the user's selected choice. The default selection is "All Students"
+
+
+
+ <br><br><b>Output:</b>
+<br><img width="45%" src="./images/Image_6.gif" alt="">
+<br>A dropdown menu appears in the sidebar where users can select different filter options!
+
+<br><br><b style="color: rgb(84, 157, 133);">Step 4: Adding Student Search</b>
+<br>Now let's add a search box in the sidebar where users can type a student's name to find them quickly using <b style="color: blueviolet;">text_input()</b> function of Streamlit.
+<br><b>text_input():</b> Creates a text input box where users can type.
+<br><b style="color: rgb(57, 196, 57);"><u><i>Syntax:</i></u></b>
+<br>user_input = st.sidebar.text_input("Label")
+
+
+
+<br>Let's add the search feature in the sidebar right after the filter dropdown.
+<br><img width="45%" src="./images/Image_7.png" alt="">
+<br><br><b>st.sidebar.text_input()</b> creates a text box for typing and <b>search_name</b> stores what the user types.
+
+
+
+
+
+
+
+
+
+<br><b>Output:</b>
+<br><img width="45%" src="./images/Image_8.png" alt="">
+
+<br>A search box appears in the sidebar where users can type student names!
+
+<br><br><b style="color: rgb(84, 157, 133);">Step 5: Filtering Data Based on User Selection</b>
+<br>Now we need to filter the DataFrame based on what the user selected from the dropdown. 
+<br>Let’s add the filtering logic after the command that creates text input in the sidebar.
+<br><img width="50%" src="./images/Image_9.png" alt="">
+    </p>
+
+    <ul>
+        <li>if filter_option == "All Students": - Checks if user selected "All Students"</li>
+<li>filtered_df = df - Shows all data (no filtering)</li>
+<li>elif filter_option == "Only Pass": - Checks if user selected "Only Pass"</li>
+<li>filtered_df = df[df['Decision'] == 'Pass'] - Shows only students with Decision = 'Pass'</li>
+<li>filtered_df = df[df['Decision'] == 'Fail'] - Shows only students with Decision = 'Fail'</li>
+<li>filtered_df = df[df['Decision'] == 'Needs_Help'] - Shows only students who need help</li>
+
+    </ul>
+
+    <br><p>
+        <b style="color: rgb(84, 157, 133);">Step 6: Displaying Search Results</b>
+
+<br>Now, we will write the logic to display search results when the user enters a name in the search box. 
+
+<br>First, let's check if the user has typed anything in the search box using <b>if search_name:</b>
+<br><img width="50%" src="./images/Image_10.png" alt="">
+
+<br><br>Now let's add a heading that shows what we're searching for inside the if block using <b style="color: blueviolet;">st.subheader()</b>
+<br><img width="60%" src="./images/Image_11.png" alt="">
+
+
+<br><br>Now let's search through the DataFrame to find students whose names contain the search text. For this, we will use Pandas DataFrame’s string method <b style="color: blueviolet;">str.contains()</b>, which is used to search text inside a column.
+
+<br><b style="color: blueviolet;">str.contains():</b> It checks whether the given text is present inside each value of a column and returns True/False for every row. Then we use it to filter only the matching students.
+
+<br><b style="color: rgb(57, 196, 57);"><u><i>Syntax:</i></u></b>
+
+<br>df["column_name"].str.contains("text_to_search", case, na)
+
+    </p>
+
+    <ul>
+        <li><b>column_name:</b> The column in which we want to search (example: "Student_Name")</li>
+<li><b>text_to_search:</b> The text entered by the user (example: search_name)</li>
+<li><b>case:</b> By default it is True (case-sensitive). </li>
+<li><b>na:</b> By default it is None (missing values give NaN). 
+<br><img width="60%" src="./images/Image_12.png" alt=""></li>
+<br><li><b>df['Student_Name']</b> accesses the Student_Name column</li>
+<li><b>.str.contains(search_name)</b> searches for the text in names</li>
+<li><b>case=False</b> makes search case-insensitive (finds "john" or "John")</li>
+<li><b>na=False</b> handles missing values safely</li>
+<li><b>search_results</b> stores all rows where names match</li>
+    </ul>
+    <p>
+        Now, let's check if we found any students and display the results.
+        <br><img width="65%" src="./images/Image_13.png" alt="">
+    </p>
+    <ul>
+        <li><b>if len(search_results) > 0:</b> checks if any students were found</li>
+<li><b>If found:</b> Shows the results table using <b>st.dataframe()</b></li>
+<li>Shows the count of students found using <b>len(search_results)</b> using <b>st.write()</b></li>
+<li>If not found: Shows "No students found" message using <b>st.write()</b></li>
+    </ul>
+
+    <p>
+        <b>Output:</b>
+        <br><img width="50%" src="./images/Image_14.gif" alt="">
+    </p>
+
+    <p>
+        When the search box is empty:
+    </p>
+    <ul>
+        <li>No search results section appears</li>
+<li>Dashboard shows normal content</li>
+
+    </ul>
+    <p>
+        When you type a student's name:
+    </p>
+    <ul>
+        <li>Search results appear at the TOP</li>
+<li>Shows matching students in a table</li>
+<li>Shows the count of students found</li>
+<li>Clear the search box to hide results</li>
+
+    </ul>
+    <p>
+        <b style="color: rgb(84, 157, 133);">Step 7: Updating Display to Use Filtered Data</b>
+
+<br>Now, let's update our existing display code to show the filtered data instead of all data.
+
+<br>Find <b>st.subheader("📋 Complete Student Data")</b> line in your code.
+<br><img width="60%" src="./images/Image_15.png" alt="">
+
+
+<br><br>Replace it with <b>st.subheader(f"📋 {filter_option}")</b>
+<br><img width="60%" src="./images/Image_16.png" alt="">
+
+<br><br>Find the line:
+<br><img width="60%" src="./images/Image_17.png" alt="">
+
+<br><br>Replace it with:
+
+<br><img width="60%" src="./images/Image_18.png" alt="">
+
+<br><br><b>st.dataframe(filtered_df)</b> displays only the filtered data.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br><b>Output:</b>
+<br><img width="50%" src="./images/Image_19.gif" alt="">
+
+
+<br>The heading and table now update based on the filter selection!
+
+<br><br><b style="color: rgb(84, 157, 133);">Step 8: Show Decision Summary Only for “All Students”</b>
+
+<br>Right now, our Decision Summary appears for every filter option.
+<br>But logically, the full summary should be shown only when the user selects “All Students”.
+
+<br>So we will add an if condition to check the selected filter option, and we will place the Decision Summary code inside that block.
+<br><img width="45%" src="./images/Image_20.png" alt="">
+
+
+
+
+
+
+<br><br><b>Output:</b>
+<br><img width="50%" src="./images/Image_21.gif" alt="">
+
+
+
+
+<br><br><b style="color: rgb(84, 157, 133);">Step 9: Adding Visual Insights (Only for All Students)</b>
+<br>Numbers and tables are useful, but sometimes a picture tells the story better! Let's add simple bar charts, but only when users are viewing all students using the <b>bar_chart()</b> function of Streamlit’s library.
+<br><b>bar_chart():</b> Creates a simple bar chart from data counts.
+<br><b style="color: rgb(57, 196, 57);"><u><i>Syntax:</i></u></b>
+<br>st.bar_chart(data)
+<br><b>data:</b> The data to visualize.
+<br>It usually takes:
+
+    </p>
+
+    <ul>
+        <li>A Pandas Series (example: df["Decision"].value_counts())</li>
+    </ul>
+    <p>
+        or
+    </p>
+    <ul>
+        <li>A Pandas DataFrame containing numeric values.</li>
+    </ul>
+    <p>
+        Let’s add a bar chart to display the passed and failed students.
+        <br><img width="50%" src="./images/Image_22.png" alt="">
+
+        <br><br>Let’s add a bar chart to display the students who need and do not need help.
+        <br><img width="50%" src="./images/Image_23.png" alt="">
+    </p>
+
+    <br><p>
+        <b>Output:</b>
+        <br><img width="50%" src="./images/Image_24.gif" alt="">
+    </p>
+
+    <p>
+        Two simple bar charts appear ONLY when "All Students" filter is selected, showing:
+    </p>
+    <ul>
+        <li>How many students passed vs failed</li>
+<li>How many students need help vs don't need help</li>
+
+    </ul>
+
+    <p>
+        The charts make it easy to see the overall distribution at a glance!
+    </p>
+
+    <p>
+        <b>Complete Code:</b>
+        <br><img width="60%" src="./images/Image_25.png" alt="">
+    </p>
+
+
+    
+       
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
